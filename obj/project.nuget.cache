@@ -1,0 +1,64 @@
+{
+  "version": 2,
+  "dgSpecHash": "M6VkgJ6RkX0=",
+  "success": true,
+  "projectFilePath": "D:\\Folder_Windows\\projects\\Sapret\\Zapret.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\kompo\\.nuget\\packages\\avalonia\\12.2.0\\avalonia.12.2.0.nupkg.sha512",
+    "C:\\Users\\kompo\\.nuget\\packages\\avalonia.angle.windows.natives\\2.1.27548.20260419\\avalonia.angle.windows.natives.2.1.27548.20260419.nupkg.sha512",
+    "C:\\Users\\kompo\\.nuget\\packages\\avalonia.buildservices\\12.0.0\\avalonia.buildservices.12.0.0.nupkg.sha512",
+    "C:\\Users\\kompo\\.nuget\\packages\\avalonia.desktop\\12.2.0\\avalonia.desktop.12.2.0.nupkg.sha512",
+    "C:\\Users\\kompo\\.nuget\\packages\\avalonia.fonts.inter\\12.2.0\\avalonia.fonts.inter.12.2.0.nupkg.sha512",
+    "C:\\Users\\kompo\\.nuget\\packages\\avalonia.freedesktop\\12.2.0\\avalonia.freedesktop.12.2.0.nupkg.sha512",
+    "C:\\Users\\kompo\\.nuget\\packages\\avalonia.freedesktop.atspi\\12.2.0\\avalonia.freedesktop.atspi.12.2.0.nupkg.sha512",
+    "C:\\Users\\kompo\\.nuget\\packages\\avalonia.harfbuzz\\12.2.0\\avalonia.harfbuzz.12.2.0.nupkg.sha512",
+    "C:\\Users\\kompo\\.nuget\\packages\\avalonia.native\\12.2.0\\avalonia.native.12.2.0.nupkg.sha512",
+    "C:\\Users\\kompo\\.nuget\\packages\\avalonia.remote.protocol\\12.2.0\\avalonia.remote.protocol.12.2.0.nupkg.sha512",
+    "C:\\Users\\kompo\\.nuget\\packages\\avalonia.skia\\12.2.0\\avalonia.skia.12.2.0.nupkg.sha512",
+    "C:\\Users\\kompo\\.nuget\\packages\\avalonia.themes.fluent2\\12.2.0\\avalonia.themes.fluent2.12.2.0.nupkg.sha512",
+    "C:\\Users\\kompo\\.nuget\\packages\\avalonia.win32\\12.2.0\\avalonia.win32.12.2.0.nupkg.sha512",
+    "C:\\Users\\kompo\\.nuget\\packages\\avalonia.x11\\12.2.0\\avalonia.x11.12.2.0.nupkg.sha512",
+    "C:\\Users\\kompo\\.nuget\\packages\\avaloniaui.diagnosticssupport\\2.2.3\\avaloniaui.diagnosticssupport.2.2.3.nupkg.sha512",
+    "C:\\Users\\kompo\\.nuget\\packages\\communitytoolkit.mvvm\\8.4.2\\communitytoolkit.mvvm.8.4.2.nupkg.sha512",
+    "C:\\Users\\kompo\\.nuget\\packages\\harfbuzzsharp\\8.3.1.3\\harfbuzzsharp.8.3.1.3.nupkg.sha512",
+    "C:\\Users\\kompo\\.nuget\\packages\\harfbuzzsharp.nativeassets.linux\\8.3.1.3\\harfbuzzsharp.nativeassets.linux.8.3.1.3.nupkg.sha512",
+    "C:\\Users\\kompo\\.nuget\\packages\\harfbuzzsharp.nativeassets.macos\\8.3.1.3\\harfbuzzsharp.nativeassets.macos.8.3.1.3.nupkg.sha512",
+    "C:\\Users\\kompo\\.nuget\\packages\\harfbuzzsharp.nativeassets.webassembly\\8.3.1.3\\harfbuzzsharp.nativeassets.webassembly.8.3.1.3.nupkg.sha512",
+    "C:\\Users\\kompo\\.nuget\\packages\\harfbuzzsharp.nativeassets.win32\\8.3.1.3\\harfbuzzsharp.nativeassets.win32.8.3.1.3.nupkg.sha512",
+    "C:\\Users\\kompo\\.nuget\\packages\\microcom.runtime\\0.11.7\\microcom.runtime.0.11.7.nupkg.sha512",
+    "C:\\Users\\kompo\\.nuget\\packages\\microsoft.io.recyclablememorystream\\3.0.1\\microsoft.io.recyclablememorystream.3.0.1.nupkg.sha512",
+    "C:\\Users\\kompo\\.nuget\\packages\\sharpcompress\\0.28.0\\sharpcompress.0.28.0.nupkg.sha512",
+    "C:\\Users\\kompo\\.nuget\\packages\\skiasharp\\3.119.4\\skiasharp.3.119.4.nupkg.sha512",
+    "C:\\Users\\kompo\\.nuget\\packages\\skiasharp.nativeassets.linux\\3.119.4\\skiasharp.nativeassets.linux.3.119.4.nupkg.sha512",
+    "C:\\Users\\kompo\\.nuget\\packages\\skiasharp.nativeassets.macos\\3.119.4\\skiasharp.nativeassets.macos.3.119.4.nupkg.sha512",
+    "C:\\Users\\kompo\\.nuget\\packages\\skiasharp.nativeassets.webassembly\\3.119.4\\skiasharp.nativeassets.webassembly.3.119.4.nupkg.sha512",
+    "C:\\Users\\kompo\\.nuget\\packages\\skiasharp.nativeassets.win32\\3.119.4\\skiasharp.nativeassets.win32.3.119.4.nupkg.sha512",
+    "C:\\Users\\kompo\\.nuget\\packages\\tmds.dbus.protocol\\0.94.1\\tmds.dbus.protocol.0.94.1.nupkg.sha512"
+  ],
+  "logs": [
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'SharpCompress' 0.28.0 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-6c8g-7p36-r338",
+      "projectPath": "D:\\Folder_Windows\\projects\\Sapret\\Zapret.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Folder_Windows\\projects\\Sapret\\Zapret.csproj",
+      "libraryId": "SharpCompress",
+      "targetGraphs": [
+        "net11.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'SharpCompress' 0.28.0 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-jp7f-grcv-6mjf",
+      "projectPath": "D:\\Folder_Windows\\projects\\Sapret\\Zapret.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Folder_Windows\\projects\\Sapret\\Zapret.csproj",
+      "libraryId": "SharpCompress",
+      "targetGraphs": [
+        "net11.0"
+      ]
+    }
+  ]
+}
