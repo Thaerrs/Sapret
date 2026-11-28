@@ -1,0 +1,30 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Zapret.App"
+             xmlns:local="using:Zapret"
+             RequestedThemeVariant="Dark">
+             <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
+
+    <Application.DataTemplates>
+        <local:ViewLocator />
+    </Application.DataTemplates>
+
+    <Application.Styles>
+        <Fluent2Theme />
+    </Application.Styles>
+        <TrayIcon.Icons>
+        <TrayIcons>
+            <TrayIcon Icon="/Assets/ico.ico"
+                      ToolTipText="Sapret"
+                      Clicked="TrayIcon_Clicked">
+                <TrayIcon.Menu>
+                    <NativeMenu>
+                        <NativeMenuItem Header="Открыть окно" Click="OpenMenuItem_Click" />
+                        <NativeMenuItemSeparator />
+                        <NativeMenuItem Header="Выход (остановить обход)" Click="ExitMenuItem_Click" />
+                    </NativeMenu>
+                </TrayIcon.Menu>
+            </TrayIcon>
+        </TrayIcons>
+    </TrayIcon.Icons>
+</Application>

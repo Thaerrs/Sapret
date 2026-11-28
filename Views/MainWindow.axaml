@@ -1,0 +1,293 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Zapret.ViewModels"
+        xmlns:models="using:Zapret.Models"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="470" d:DesignHeight="640"
+        x:Class="Zapret.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Icon="/Assets/ico.ico"
+        Title="Sapret"
+        Width="440" Height="600"
+        CanResize="False"
+        WindowStartupLocation="CenterScreen"
+        Background="#18181B">
+
+    <TabControl SelectedIndex="{Binding SelectedTabIndex}" Margin="10">
+        
+        <TabItem Header="Главная">
+            <Grid RowDefinitions="*, Auto" Margin="10">
+                <StackPanel Grid.Row="0"
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Center"
+                            Spacing="20">
+                    <Button Command="{Binding MainActionCommand}"
+                            IsEnabled="{Binding !IsBusy}"
+                            HorizontalAlignment="Center"
+                            Width="170" Height="170"
+                            CornerRadius="85"
+                            HorizontalContentAlignment="Center"
+                            VerticalContentAlignment="Center"
+                            Background="#27272A"
+                            BorderBrush="#3F3F46"
+                            BorderThickness="3">
+                        <TextBlock Text="{Binding MainButtonText}"
+                                   FontSize="28"
+                                   FontWeight="Bold"
+                                   Foreground="White"/>
+                    </Button>
+
+                    <TextBlock Text="{Binding StatusText}"
+                               Foreground="#A1A1AA"
+                               HorizontalAlignment="Center"
+                               TextWrapping="Wrap"
+                               TextAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="1"
+                            Spacing="6"
+                            IsVisible="{Binding IsInstalled}">
+                    <TextBlock Text="Стратегия обхода:" Foreground="#D4D4D8" FontSize="13"/>
+                    <ComboBox ItemsSource="{Binding Strategies}"
+                              SelectedItem="{Binding SelectedStrategy}"
+                              IsEnabled="{Binding !IsRunning}"
+                              HorizontalAlignment="Stretch"/>
+                </StackPanel>
+            </Grid>
+        </TabItem>
+
+        <TabItem Header="Тесты">
+            <Grid RowDefinitions="Auto, *, Auto, Auto" Margin="10">
+                <TextBlock Grid.Row="0"
+                           Text="{Binding TestProgressText}"
+                           Foreground="#A1A1AA"
+                           TextWrapping="Wrap"
+                           Margin="0,0,0,10"/>
+                           
+                           
+                           <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+
+
+                <ItemsControl Grid.Row="1" ItemsSource="{Binding TestResults}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="models:DomainTestResult">
+                            <Border Background="#27272A"
+                                    CornerRadius="8"
+                                    Padding="12,10"
+                                    Margin="0,0,0,8">
+                                <Grid ColumnDefinitions="Auto, *, Auto">
+                                    <TextBlock Grid.Column="0"
+                                               Text="{Binding StatusIcon}"
+                                               FontSize="16"
+                                               Margin="0,0,10,0"
+                                               VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="1"
+                                               Text="{Binding Domain}"
+                                               Foreground="White"
+                                               FontWeight="SemiBold"
+                                               VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="2"
+                                               Text="{Binding Details}"
+                                               Foreground="#A1A1AA"
+                                               FontSize="12"
+                                               VerticalAlignment="Center"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                </ScrollViewer>
+
+
+                <Button Grid.Row="2"
+                        Content="Проверить текущую стратегию"
+                        Command="{Binding RunTestsCommand}"
+                        IsEnabled="{Binding !IsTesting}"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center"
+                        Padding="10"
+                        Margin="0,8,0,0"/>
+
+                <Button Grid.Row="3"
+                        Content="Подобрать лучшую стратегию"
+                        Command="{Binding FindBestStrategyCommand}"
+                        IsEnabled="{Binding !IsTesting}"
+                        Background="#2563EB"
+                        Foreground="White"
+                        FontWeight="SemiBold"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center"
+                        Padding="10"
+                        Margin="0,8,0,0"/>
+            </Grid>
+        </TabItem>
+
+        <TabItem Header="Настройки">
+            <ScrollViewer>
+                <StackPanel Margin="10" Spacing="12">
+
+                    <Border Background="#27272A" CornerRadius="8" Padding="14">
+                        <StackPanel Spacing="10">
+                            <TextBlock Text="Установка / Обновление сборки (.zip, .rar)"
+                                       Foreground="White"
+                                       FontWeight="SemiBold"/>
+
+                            <Border Background="#18181B" CornerRadius="6" Padding="10,8">
+                                <TextBlock Text="{Binding SelectedArchiveName}"
+                                           Foreground="#A1A1AA"
+                                           TextTrimming="CharacterEllipsis"/>
+                            </Border>
+
+                            <Grid ColumnDefinitions="*, 10, *">
+                                <Button Grid.Column="0"
+                                        Content="Выбор"
+                                        Click="SelectArchive_Click"
+                                        IsEnabled="{Binding !IsBusy}"
+                                        HorizontalAlignment="Stretch"
+                                        HorizontalContentAlignment="Center"
+                                        Padding="8"/>
+
+                                <Button Grid.Column="2"
+                                        Content="Установить"
+                                        Command="{Binding InstallFromArchiveCommand}"
+                                        IsEnabled="{Binding !IsBusy}"
+                                        Background="#2563EB"
+                                        Foreground="White"
+                                        FontWeight="SemiBold"
+                                        HorizontalAlignment="Stretch"
+                                        HorizontalContentAlignment="Center"
+                                        Padding="8"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="#27272A" CornerRadius="8" Padding="14">
+                        <StackPanel Spacing="10">
+                            <Grid ColumnDefinitions="*, Auto">
+                                <TextBlock Text="Запускать вместе с Windows"
+                                           Foreground="White"
+                                           VerticalAlignment="Center"/>
+                                <ToggleSwitch Grid.Column="1"
+                                              IsChecked="{Binding WindowsAutoStartEnabled}"
+                                              OnContent="" OffContent=""/>
+                            </Grid>
+
+                            <Grid ColumnDefinitions="*, Auto">
+                                <TextBlock Text="Авто-старт обхода при запуске"
+                                           Foreground="White"
+                                           VerticalAlignment="Center"/>
+                                <ToggleSwitch Grid.Column="1"
+                                              IsChecked="{Binding AutoStartBypassEnabled}"
+                                              IsEnabled="{Binding IsInstalled}"
+                                              OnContent="" OffContent=""/>
+                            </Grid>
+
+                            <Grid ColumnDefinitions="*, Auto">
+                                <TextBlock Text="Сворачивать в трей при закрытии"
+                                           Foreground="White"
+                                           VerticalAlignment="Center"/>
+                                <ToggleSwitch Grid.Column="1"
+                                              IsChecked="{Binding MinimizeToTrayEnabled}"
+                                              OnContent="" OffContent=""/>
+                            </Grid>
+                                                    </StackPanel>
+                    </Border>
+                      <Border Background="#27272A" CornerRadius="8" Padding="14">
+                        <StackPanel Spacing="10">
+                            <Grid ColumnDefinitions="*, Auto">
+                                <TextBlock Text="Game Filter (игры и UDP)"
+                                           Foreground="White"
+                                           VerticalAlignment="Center"/>
+                                <ToggleSwitch Grid.Column="1"
+                                              IsChecked="{Binding GameFilterEnabled}"
+                                              IsEnabled="{Binding IsInstalled}"
+                                              OnContent="" OffContent=""/>
+                            </Grid>
+
+                            <Grid ColumnDefinitions="*, Auto">
+                                <TextBlock Text="IPSet Filter"
+                                           Foreground="White"
+                                           VerticalAlignment="Center"/>
+                                <ToggleSwitch Grid.Column="1"
+                                              IsChecked="{Binding IpSetEnabled}"
+                                              IsEnabled="{Binding IsInstalled}"
+                                              OnContent="" OffContent=""/>
+                            </Grid>
+                            
+                        </StackPanel>
+                    </Border>
+                    <Border Background="#27272A" CornerRadius="8" Padding="14">
+                        <StackPanel Spacing="10">
+                            <Grid ColumnDefinitions="*, Auto">
+                                <TextBlock Text="MTProto Proxy (Telegram)"
+                                           Foreground="White"
+                                           FontWeight="SemiBold"
+                                           VerticalAlignment="Center"/>
+                                <ToggleSwitch Grid.Column="1"
+                                              IsChecked="{Binding TelegramBypassEnabled}"
+                                              OnContent="" OffContent=""/>
+                            </Grid>
+
+                            <Grid ColumnDefinitions="*, 10, 95">
+                                <StackPanel Grid.Column="0" Spacing="4">
+                                    <TextBlock Text="IP-адрес"
+                                               Foreground="#A1A1AA"
+                                               FontSize="12"/>
+                                    <TextBox Text="{Binding MtprotoIp}"
+                                             FontFamily="Consolas"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2" Spacing="4">
+                                    <TextBlock Text="Порт"
+                                               Foreground="#A1A1AA"
+                                               FontSize="12"/>
+                                    <TextBox Text="{Binding MtprotoPort}"
+                                             FontFamily="Consolas"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="Ключ"
+                                           Foreground="#A1A1AA"
+                                           FontSize="12"/>
+                                <Grid ColumnDefinitions="*, 8, Auto">
+                                    <TextBox Grid.Column="0"
+                                             Text="{Binding MtprotoSecret}"
+                                             FontFamily="Consolas"
+                                             FontSize="12"/>
+                                    <Button Grid.Column="2"
+                                            Content="↻"
+                                            Command="{Binding RegenerateMtprotoSecretCommand}"
+                                            Background="#2563EB"
+                                            Foreground="White"
+                                            FontSize="16"
+                                            FontWeight="Bold"
+                                            Width="38" Height="34"
+                                            CornerRadius="8"
+                                            HorizontalContentAlignment="Center"
+                                            VerticalContentAlignment="Center"/>
+                                </Grid>
+                            </StackPanel>
+
+                            <Button Content="Добавить в Telegram"
+                                    Command="{Binding ApplyProxyInTelegramCommand}"
+                                    Background="#2563EB"
+                                    Foreground="White"
+                                    FontWeight="SemiBold"
+                                    HorizontalAlignment="Stretch"
+                                    HorizontalContentAlignment="Center"
+                                    Padding="10,8"/>
+                        </StackPanel>
+                    </Border>
+                    <TextBlock Text="{Binding SettingsStatus}"
+                               Foreground="#A1A1AA"
+                               HorizontalAlignment="Center"
+                               TextWrapping="Wrap"
+                               TextAlignment="Center"/>
+
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+</Window>
