@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
+using System.Threading;
 
 namespace Zapret.Services;
 
@@ -12,7 +13,15 @@ public class ZapretService
     private Process? _currentProcess;
     private readonly string _zapretDir;
 
-    public bool IsRunning => _currentProcess != null && !_currentProcess.HasExited;
+    public bool IsRunning
+    {
+        get
+        {
+            if (_currentProcess != null && !_currentProcess.HasExited)
+                return true;
+            return Process.GetProcessesByName("winws").Length > 0;
+        }
+    }
 
     public ZapretService(string zapretDir)
     {
@@ -44,8 +53,38 @@ public class ZapretService
         if (!File.Exists(winwsPath))
             throw new FileNotFoundException("Файл bin\\winws.exe не найден.");
 
-
         string arguments = ExtractWinwsArguments(batPath);
+
+var listsDir = Path.Combine(_zapretDir, "lists");
+Directory.CreateDirectory(listsDir);
+
+string[] defaultUserLists =
+{
+    "list-general-user.txt",
+    "list-exclude-user.txt",
+    "ipset-all-user.txt",
+    "ipset-exclude-user.txt"
+};
+
+foreach (var fileName in defaultUserLists)
+{
+    var fullPath = Path.Combine(listsDir, fileName);
+    if (!File.Exists(fullPath))
+        File.WriteAllText(fullPath, string.Empty);
+}
+
+// На случай если в аргументах упоминается любой другой отсутствующий .txt в папке lists
+foreach (Match m in Regex.Matches(arguments, @"([A-Za-z]:\\[^""\s]+\.txt)", RegexOptions.IgnoreCase))
+{
+    string txtPath = m.Groups[1].Value;
+    if (!File.Exists(txtPath))
+    {
+        var dir = Path.GetDirectoryName(txtPath);
+        if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
+        File.WriteAllText(txtPath, string.Empty);
+    }
+}
+
 
         var startInfo = new ProcessStartInfo
         {
@@ -54,41 +93,63 @@ public class ZapretService
             WorkingDirectory = Path.Combine(_zapretDir, "bin"),
             UseShellExecute = false,
             CreateNoWindow = true,
+            RedirectStandardError = true,
             WindowStyle = ProcessWindowStyle.Hidden
         };
 
         _currentProcess = Process.Start(startInfo);
+        Thread.Sleep(400);
+
+        if (_currentProcess == null || _currentProcess.HasExited)
+        {
+            string err = _currentProcess?.StandardError.ReadToEnd() ?? "Неизвестная ошибка запуска";
+            throw new Exception($"winws.exe сразу закрылся: {err}");
+        }
     }
 
     private string ExtractWinwsArguments(string batPath)
-    {
-        var content = File.ReadAllText(batPath);
+{
+    var content = File.ReadAllText(batPath);
 
+    content = Regex.Replace(content, @"\^\s*\r?\n\s*", " ");
 
-        content = Regex.Replace(content, @"\^\s*\r?\n\s*", " ");
+    var line = content.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries)
+                      .FirstOrDefault(l => l.Contains("winws.exe", StringComparison.OrdinalIgnoreCase));
 
-        var match = Regex.Match(content, @"winws\.exe""?\s+(.+)", RegexOptions.IgnoreCase);
-        if (!match.Success)
-            throw new Exception("Не удалось прочитать параметры запуска из .bat файла.");
+    if (line == null)
+        throw new Exception("Не удалось найти строку запуска winws.exe в .bat файле.");
 
-        string args = match.Groups[1].Value.Trim();
+    var match = Regex.Match(line, @"winws\.exe""?\s+(.+)", RegexOptions.IgnoreCase);
+    if (!match.Success)
+        throw new Exception("Не удалось прочитать параметры запуска из .bat файла.");
 
+    string args = match.Groups[1].Value.Trim();
 
-        string binDir = Path.Combine(_zapretDir, "bin") + Path.DirectorySeparatorChar;
-        string listsDir = Path.Combine(_zapretDir, "lists") + Path.DirectorySeparatorChar;
-        string rootDir = _zapretDir + Path.DirectorySeparatorChar;
+    string binDir = Path.Combine(_zapretDir, "bin") + Path.DirectorySeparatorChar;
+    string listsDir = Path.Combine(_zapretDir, "lists") + Path.DirectorySeparatorChar;
+    string rootDir = _zapretDir + Path.DirectorySeparatorChar;
 
+    bool isGameFilter = File.Exists(Path.Combine(_zapretDir, "lists", "game_filter.enabled"));
+    string gameFilterPorts = isGameFilter ? "1024-65535" : "12";
+    string gameFilterTcp = isGameFilter ? "1024-65535" : "12";
+    string gameFilterUdp = isGameFilter ? "1024-65535" : "12";
 
-        bool isGameFilter = File.Exists(Path.Combine(_zapretDir, "lists", "game_filter.enabled"));
-        string gameFilterPorts = isGameFilter ? "1024-65535" : "12";
+    args = args.Replace("%BIN%", binDir, StringComparison.OrdinalIgnoreCase)
+               .Replace("%LISTS%", listsDir, StringComparison.OrdinalIgnoreCase)
+               .Replace("%~dp0", rootDir, StringComparison.OrdinalIgnoreCase)
+               .Replace("%GameFilter%", gameFilterPorts, StringComparison.OrdinalIgnoreCase)
+               .Replace("%GameFilterTCP%", gameFilterTcp, StringComparison.OrdinalIgnoreCase)
+               .Replace("%GameFilterUDP%", gameFilterUdp, StringComparison.OrdinalIgnoreCase)
+               .Replace("%WF%", "--wf-tcp=80,443 --wf-udp=443,50000-50100", StringComparison.OrdinalIgnoreCase);
 
-        args = args.Replace("%BIN%", binDir, StringComparison.OrdinalIgnoreCase)
-                   .Replace("%LISTS%", listsDir, StringComparison.OrdinalIgnoreCase)
-                   .Replace("%~dp0", rootDir, StringComparison.OrdinalIgnoreCase)
-                   .Replace("%GameFilter%", gameFilterPorts, StringComparison.OrdinalIgnoreCase);
+    args = Regex.Replace(args, @"%[A-Za-z0-9_]+%", "12");
 
-        return args;
-    }
+    // Оборачиваем пути с пробелами в кавычки
+    args = Regex.Replace(args, @"(=)([^""\s]+\s+[^""\s]+(?:\.txt|\.bin))", "$1\"$2\"");
+
+    return args;
+}
+
 
     public void Stop()
     {

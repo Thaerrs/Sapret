@@ -33,7 +33,7 @@ public class TestService
             new() { Domain = "YouTube (Главная)", Url = "https://youtube.com" },
             new() { Domain = "YouTube Видео (googlevideo 1)", Url = "https://googlevideo.com" },
             new() { Domain = "YouTube Видео (googlevideo 2)", Url = "https://googlevideo.com" },
-            new() { Domain = "YouTube Превью (://ytimg.com)", Url = "https://://ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg" },
+            new() { Domain = "YouTube Превью (://ytimg.com)", Url = "https://ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg" },
             new() { Domain = "YouTube API (youtubei)", Url = "https://googleapis.com" },
 
 
@@ -48,7 +48,7 @@ public class TestService
             new() { Domain = "Telegram API", Url = "https://telegram.org" },
 
 
-            new() { Domain = "Cloudflare (Сеть)", Url = "https://1.1.1" }
+            new() { Domain = "Cloudflare (Сеть)", Url = "https://1.1.1.1" }
         };
     }
 

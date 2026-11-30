@@ -65,6 +65,7 @@ public partial class MainViewModel : ViewModelBase
         _settingsService = new SettingsService(_archiveService.InstallDirectory);
         _testService = new TestService();
         _tgProxyService = new TelegramProxyService();
+        _tgProxyService.OnLog += msg => Avalonia.Threading.Dispatcher.UIThread.Post(() => SettingsStatus = msg);
         _config = _settingsService.LoadConfig();
         _discordRpc.Initialize();
 
@@ -327,29 +328,44 @@ public partial class MainViewModel : ViewModelBase
     }
 
         partial void OnTelegramBypassEnabledChanged(bool value)
-    {
-        _config.AutoStartTelegramProxy = value;
-        _settingsService.SaveConfig(_config);
+{
+    _config.AutoStartTelegramProxy = value;
+    _settingsService.SaveConfig(_config);
 
-        if (value)
+    if (value)
+    {
+        try
         {
-            try
+            RestartMtprotoIfEnabled();
+            if (IsInstalled)
             {
-                RestartMtprotoIfEnabled();
-                if (IsInstalled) _settingsService.SetTelegramBypass(true);
-            }
-            catch (Exception ex)
-            {
-                SettingsStatus = $"Ошибка запуска MTProto: {ex.Message}";
+                _settingsService.SetTelegramBypass(true);
+                if (IsRunning && !string.IsNullOrEmpty(SelectedStrategy))
+                {
+                    _zapretService.StartStrategy(SelectedStrategy);
+                }
             }
         }
-        else
+        catch (Exception ex)
         {
-            _tgProxyService.Stop();
-            if (IsInstalled) _settingsService.SetTelegramBypass(false);
-            SettingsStatus = "MTProto Proxy остановлен";
+            SettingsStatus = $"Ошибка запуска MTProto: {ex.Message}";
         }
     }
+    else
+    {
+        _tgProxyService.Stop();
+        if (IsInstalled)
+        {
+            _settingsService.SetTelegramBypass(false);
+            if (IsRunning && !string.IsNullOrEmpty(SelectedStrategy))
+            {
+                _zapretService.StartStrategy(SelectedStrategy);
+            }
+        }
+        SettingsStatus = "MTProto Proxy остановлен";
+    }
+}
+
 
 
     partial void OnMtprotoIpChanged(string value) => RestartMtprotoIfEnabled();
@@ -383,11 +399,22 @@ SettingsStatus = "Не удалось открыть Telegram. Введите IP
 }
 partial void OnGameFilterEnabledChanged(bool value)
 {
-if (IsInstalled) _settingsService.SetGameFilter(value);
+    if (IsInstalled)
+    {
+        _settingsService.SetGameFilter(value);
+        if (IsRunning && !string.IsNullOrEmpty(SelectedStrategy))
+            _zapretService.StartStrategy(SelectedStrategy);
+    }
 }
+
 partial void OnIpSetEnabledChanged(bool value)
 {
-if (IsInstalled) _settingsService.SetIpSetFilter(value);
+    if (IsInstalled)
+    {
+        _settingsService.SetIpSetFilter(value);
+        if (IsRunning && !string.IsNullOrEmpty(SelectedStrategy))
+            _zapretService.StartStrategy(SelectedStrategy);
+    }
 }
 partial void OnWindowsAutoStartEnabledChanged(bool value)
 {

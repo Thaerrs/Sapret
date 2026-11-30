@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Zapret")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a972c259df9c79ca828e0f7770374badead21fba")]
 [assembly: System.Reflection.AssemblyProductAttribute("Zapret")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Zapret")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -161,7 +161,7 @@ public class SettingsService
         private string UserDomainsPath => Path.Combine(_zapretDir, "lists", "list-general-user.txt");
     private string UserIpSetPath => Path.Combine(_zapretDir, "lists", "ipset-all-user.txt");
 
-    private static readonly string[] TelegramDomains =
+     private static readonly string[] TelegramDomains =
     [
         "telegram.org",
         "t.me",
@@ -169,8 +169,14 @@ public class SettingsService
         "telegra.ph",
         "telesco.pe",
         "telegram.me",
-        "web.telegram.org"
+        "web.telegram.org",
+        "kws1.web.telegram.org",
+        "kws2.web.telegram.org",
+        "kws3.web.telegram.org",
+        "kws4.web.telegram.org",
+        "kws5.web.telegram.org"
     ];
+
 
     private static readonly string[] TelegramSubnets =
     [
